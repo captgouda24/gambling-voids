@@ -4,7 +4,7 @@ Reads foia/agencies.csv (channels) and foia/requester.json (who is asking), writ
 letter per agency to foia/letters/<STATE>.md and a tracker foia/tracker.csv.
 Usage: python3 -I foia/make_letters.py
 """
-import csv, json, os, datetime
+import csv, json, os, re, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TODAY = datetime.date.today().isoformat()
@@ -34,7 +34,7 @@ SPECIFIC = {
            "Records defining or explaining the 'Voided Wagers' column in the Commission's monthly sports gaming "
            "revenue reports, and any breakdown of voided wagers by reason (e.g., event cancelled, participant did "
            "not play, obvious error, integrity) by proprietor and month.",
-           "Records of the two operator voids the Commission overturned in 2025."],
+           "Records of any operator voids the Commission has overturned or reversed."],
     "IL": ["The monthly summaries of cancelled, voided and refunded wagers that master sports wagering "
            "licensees file with the Board under 86 Ill. Adm. Code 1900, and notices of voids made under "
            "Section 1900.1170(k).",
@@ -62,15 +62,17 @@ CORE = [
     "Patron complaints or disputes concerning voided, cancelled or resettled sports wagers, and their "
     "disposition. A log or summary is acceptable in place of individual files, and patron names and account "
     "identifiers may be redacted.",
+    "Notices of violation, consent agreements, settlements, fines or other disciplinary actions involving the "
+    "voiding, cancellation or resettlement of sports wagers, or the acceptance of wagers at erroneous odds.",
     "Incident reports by operators concerning pricing or odds errors ('obvious error' or 'palpable error'), "
     "data-feed errors, or wagers accepted after the outcome of an event was known.",
 ]
 
-LETTER = """Subject: Public records request: voided and cancelled sports wagers ({statute})
+LETTER = """Subject: {subject_tag}: voided and cancelled sports wagers
 
 To the Records Access Officer, {agency}:
 
-Under {statute}, I request copies of the following records for the period from {start} (or the start of legal \
+Under {statute_full}, I request copies of the following records for the period from {start} (or the start of legal \
 sports wagering in {state_name}, if later) to the date this request is processed:
 
 {items}
@@ -84,8 +86,7 @@ summaries) are my highest priority.
 Please provide records electronically, by email or download link, in their native format where possible \
 (spreadsheets as .xlsx or .csv rather than PDF).
 
-{fee_sentence} This request is for {purpose}; the results will be made publicly available and are not for \
-commercial use.
+{fee_sentence} This request is for {purpose} and is not for commercial use.
 
 If you have questions or would like to narrow the request, please contact me at {email}. Thank you.
 
@@ -109,8 +110,15 @@ def main():
     for a in agencies:
         st = a["state"].strip().upper()[:2]
         items = CORE + SPECIFIC.get(st, [])
-        body = LETTER.format(
-            statute=a["statute"] or "the state public records law", agency=a["agency"],
+        stat = re.sub(r"\bss\.(?=\d)", "§§ ", a["statute"].replace("NC Public", "North Carolina Public"))
+        stat = re.sub(r"\bs\.(?=\d)", "§ ", stat)
+        full = re.split(r";| \(as amended", stat)[0].strip() or "the state public records law"
+        if not full.lower().startswith("the "):
+            full = "the " + full
+        short = full[4:].split(",")[0]
+        tag = re.search(r"\(([A-Z]{3,5})\)", short)
+        subject_tag = f"{tag.group(1)} request" if tag else f"{re.sub(r' \(.*?\)', '', short)} request"
+        body = LETTER.format(statute_full=full, subject_tag=subject_tag, agency=a["agency"],
             start=req.get("start_date", "January 1, 2018"), state_name=STATE_NAMES.get(st, st),
             items="\n".join(f"{i}. {t}" for i, t in enumerate(items, 1)),
             fee_sentence=(f"I request a waiver of fees because the records will be used for {req['fee_waiver_basis']}. "

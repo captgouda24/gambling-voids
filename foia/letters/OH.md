@@ -1,6 +1,6 @@
 Subject: Ohio Public Records Act request: voided and cancelled sports wagers
 
-To the Records Access Officer, Ohio Casino Control Commission:
+To the Public Records Custodian, Ohio Casino Control Commission (if this general inbox is not the right channel, please forward this request to the Commission's public records custodian):
 
 Under the Ohio Public Records Act, R.C. 149.43, I request copies of the following records for the period from January 1, 2018 (or the start of legal sports wagering in Ohio, if later) to the date this request is processed:
 

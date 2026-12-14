@@ -114,8 +114,9 @@ def main():
             start=req.get("start_date", "January 1, 2018"), state_name=STATE_NAMES.get(st, st),
             items="\n".join(f"{i}. {t}" for i, t in enumerate(items, 1)),
             fee_sentence=(f"I request a waiver of fees because the records will be used for {req['fee_waiver_basis']}. "
-                          f"If fees are not waived, please notify me before incurring costs above ${req['fee_cap']}."),
+                          "If fees are not waived, please contact me with an estimate before incurring any costs."),
             purpose=req["purpose"], email=req["email"], name=req["name"], affiliation=req.get("affiliation", ""))
+        body = body.replace("\n\n\n", "\n\n").replace(req["name"] + "\n\n", req["name"] + "\n")
         path = os.path.join(HERE, "letters", f"{st}.md")
         open(path, "w").write(body)
         tracker.append({"state": st, "agency": a["agency"], "method": a["method"], "email": a["email"],

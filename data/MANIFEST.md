@@ -14,6 +14,10 @@ All data was retrieved 2026-12-14 and lives in this repo (`captgouda24/gambling-
 | `data/raw/international/ukgc_ibas_dispute_type_shares_2017-2020.csv` | IBAS dispute-type shares 2017-18 to 2019-20 | UKGC consolidation report on complaints & disputes (Oct 2019) | small |
 | `data/raw/international/anj_mediateur_stats_2023-2025.csv` | French ANJ betting mediator caseload/outcomes | ANJ mediator annual reports | small |
 | `data/raw/international/` (other) | IBAS reports, UKGC guidance/LCCP pages, CMA case pages, 2001 Gambling Review, Green v Petfre [2021] EWHC 842, AGCO standards, MGA 2024 annual report, ANJ 2024/2025 reports, Spanish orders EHA/3080 & 3081/2011 | gamblingcommission.gov.uk, ibas-uk.com, gov.uk, bailii.org, agco.ca, mga.org.mt, anj.fr, boe.es | 29 MB, 20 files |
+| `data/ohio_voids_operator_monthly.csv` | Ohio voided wagers by proprietor/operator, channel and month, Jan 2023–May 2026 (1,300 rows) | Parsed from OH revenue report PDFs in `data/raw/us_regulators/` by `scripts/ohio_voids_to_csv.py` | ~120 KB |
+| `data/ma_void_requests.csv` | Every MA operator request to void wagers under 205 CMR 238.35, Mar 2023–Dec 2026 (7 requests + 2 related enforcement matters), with stake, liability, patrons, reason, vote | MGC meeting packets/minutes (massgaming.com), extracted by `scripts/ma_mgc_extract_voids.py` | small |
+| `data/ma_mgc_meetings_searched.csv` | Coverage log of 397 MGC meetings indexed / searched | massgaming.com via `scripts/ma_mgc_crawl.py` | small |
+| `data/raw/ma_mgc_packets/` | 16 MGC meeting packets containing void requests | massgaming.com | ~96 MB total, each <17 MB |
 
 Parsing scripts: `scripts/parse_ohio_voids.py`, `scripts/parse_nc_voids.py`, `scripts/parse_va_voids.py`.
 
@@ -106,3 +110,22 @@ Parsing scripts: `scripts/parse_ohio_voids.py`, `scripts/parse_nc_voids.py`, `sc
 | `data/raw/us_regulators/OH_Sports_Revenue_2024.pdf` | 335091 | `e28eb1f62437b112efbdcab2d4a62ef59474d06001f1952dcd527776c9f6db76` |
 | `data/raw/us_regulators/OH_Sports_Revenue_2025_Report12.pdf` | 312005 | `398ca961b538e6593b39f3be658eb1c2b563bf8510626f8d2f25870b49f8d2e9` |
 | `data/raw/us_regulators/OH_Sports_Revenue_2026_Report05.pdf` | 206082 | `f749332e17578485ddf3ee89b5daa3bd005cf16cef7fffa249dd697104f35cf9` |
+| `data/ohio_voids_operator_monthly.csv` | 155112 | `c71dd5afc7131ef0705dfdd0630d3234ab19fd042614dfd2d86fdd97ec15d6a2` |
+| `data/ma_void_requests.csv` | 9177 | `883e4d6d1b6f80547686f1855800f6714eae15bc0d87e2962bb445fcc740fbd6` |
+| `data/ma_mgc_meetings_searched.csv` | 112898 | `eacf48d96a39c6c2223eb7bf9edf7d6b35ffcfad33446c2ca16e9e1c84b1364c` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-1.29.26-OPEN.pdf` | 2552711 | `0a68dbaad1e395998cf9fd0a8f330da1b1ba88f09c5dd36a2b14beeadb143586` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-10.10.24-OPEN.pdf` | 3007954 | `c6c2f8467ceda73f7f38eb1a5b61e9d273135043d326ee5ff889e4d64f6a4643` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-11.16.23-OPEN-1.pdf` | 13072337 | `ca8c2e25d8cf20971fd74e9272bd53a0b1ce9f93d4531062ca406fcc2c42fee7` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-11.30.23-OPEN.pdf` | 8120753 | `7ef7908e34863a6e092c1b6c17e946896112a76028bb1f5534aec466255962d9` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-11.7.24-OPEN.pdf` | 4655258 | `9902fa2ff9237d66e35461c93d8907aa906c32eb6b87216d46513b31e2605b33` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-12.18.25-OPEN.pdf` | 15271628 | `2fd6bf90f4b55998625c1c4e9cf0501d96e8366d5ab0c3ada8b0e599462791a4` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-12.3.26-OPEN.pdf` | 1877121 | `5ca337eaf2261f557024203203f295a2648d0475735e00caa5a2937ca6e1e9d1` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-12.4.25-OPEN.pdf` | 2792727 | `b36a84df477990f102b073bb74ba72909ffe8913b925dc7f7474843a09a1fa37` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-12.5.24-OPEN.pdf` | 16913954 | `e9e2b168a8941c69b3262247e50045d692a643660e8b8e2e95e36e936e78de92` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-2.6.25-OPEN.pdf` | 4887740 | `d90b231850786f025227f7e58f2c5308c8b96c7c4b6ee53e3230d87418636b03` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-4.10.25-OPEN.pdf` | 4962496 | `4ccc477f3cdcc2d87f9714eb610e2cae4823322e0645bcbcc2eae3ee5a4b1c6d` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-5.5.25-OPEN.pdf` | 823609 | `4724d6416430d8873857a0d2e30aa8e1f1a43e65058d5c73c1294b3d277a44ef` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-8.1.24-OPEN.pdf` | 9195059 | `cdcf15e84f7b70d06501f3260a94c86ccdfd7932420837e52596addb04ca40c2` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-9.21.23-OPEN-Revised.pdf` | 1833973 | `ee9de79c8f9f2264870bdfbf42cf28b414429380190e891a799415447c412c68` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-9.25.25-OPEN.pdf` | 4692884 | `c79f25c5af3c63ae89ce9469cedc79e7016cc8feca3138ab8e06112b88c6d6ff` |
+| `data/raw/ma_mgc_packets/Meeting-Materials-9.26.24-OPEN.pdf` | 5598964 | `1900893f75ff50d5a29a119ffd29363a9ffe1f279a12051a778153c998dbd8c7` |

@@ -1,0 +1,17 @@
+dataset,category,2017-18,2018-19,2019-20,note
+IBAS dispute type share,Disputed Settlement Criteria / Bet Instructions,30.0%,26.7%,23.4%,1048 disputes in 2019-20
+IBAS dispute type share,Customer Identity,13.5%,14.8%,21.1%,
+IBAS dispute type share,Social Responsibility / Self-Exclusion,7.6%,13.6%,16.8%,
+IBAS dispute type share,Bonus or Promotional Offer Terms,12.1%,9.8%,8.2%,
+IBAS dispute type share,Price Dispute,12.7%,10.7%,7.6%,
+IBAS dispute type share,Banking/Financial Transactions,3.4%,3.4%,6.7%,
+IBAS refusal reason share,Regulatory Matter (e.g. self-exclusion),27.1%,33.5%,33.2%,
+IBAS refusal reason share,Operator's Complaints Process Not Exhausted,10.8%,21.4%,30.8%,
+IBAS refusal reason share,Customer Communication Ceased,43.1%,22.8%,16.0%,
+IBAS refusal reason share,Vexatious/Frivolous Dispute,9.1%,8.6%,10.6%,
+counts,ADR Disputes - IBAS,5186,5235,4475,
+counts,ADR Disputes - eCOGRA,895,951,1142,
+counts,Regulatory Returns - Complaints,164091,155199,132862,
+counts,Regulatory Returns - Disputes Escalated to ADR,7842,9248,9887,
+counts,GC Contact Centre Complaints,7218,9612,9342,
+counts,Resolver Complaints,6360,8555,9752,

@@ -1,0 +1,32 @@
+table,category,2020-21,2021-22,2022-23,source_file
+volume,Domestic Consumers to Domestic Operators,4840,3826,3890,ibas_2021-22-Annual-Stats-Report.pdf;ibas_2021-23-Annual-Report-w-Comparisons.pdf
+volume,Overseas Consumers to Domestic Operators,1155,574,616,same
+status,Completed,2303,1694,1906,same
+status,Rejected/Discontinued Without Conclusion,2537,2112,1984,same
+dispute_type,Disputed Settlement Criteria/Bet Instructions,846,798,1043,same
+dispute_type,Price Dispute,268,149,252,same
+dispute_type,Late Bets,44,139,137,same
+dispute_type,Customer Identity,1706,1068,958,same
+dispute_type,Bonus or Promotional Offer Terms,329,208,411,same
+dispute_type,Cash Out Mechanism,88,36,76,same
+dispute_type,Game/Machine Malfunction,42,112,115,same
+dispute_type,Alleged Cheating/Match-Fixing/Crime,65,117,106,same
+dispute_type,Social Responsibility/Self-Exclusion,702,859,457,same
+dispute_type,Banking/Financial Transactions,341,192,180,same
+dispute_type,Customer Service Complaints,272,74,80,same
+dispute_type,Others,137,54,75,same
+rejection,Operator's Complaints Process Not Exhausted,1752,1011,956,same
+rejection,Vexatious/Frivolous Dispute,71,117,125,same
+rejection,Monetary Value Too Low/High,0,0,0,same
+rejection,Dispute Outside 12 Month Time Limit,5,23,7,same
+rejection,Too Complex/Requires Legal/Police Investigation,17,39,44,same
+rejection,Regulatory Matter (e.g. self-exclusion),532,539,429,same
+rejection,Operator Not Registered with IBAS,64,104,142,same
+rejection,Customer Communication Ceased,60,279,323,same
+rejection,Operator Licence Revoked/Surrendered,36,0,21,same
+outcome,Consumer Complaint Not Upheld,1276,873,911,same
+outcome,Consumer-Satisfactory Pre-Ruling Outcome (settlement/operator concession),820,715,815,same
+outcome,Consumer Complaint Upheld By Written Decision,207,106,239,same
+outcome,% Consumers Receiving ADR Outcome to Satisfaction,45%,48%,54%,same
+other,Avg completion time domestic (days),31,21,22,same
+other,Compliance rate with ADR decisions in consumer favour,92%,97%,99%,same
